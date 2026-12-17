@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Voided Orders Views -->
+    <record id="view_pos_voided_order_list" model="ir.ui.view">
+        <field name="name">pos.voided.order.list</field>
+        <field name="model">pos.voided.order</field>
+        <field name="arch" type="xml">
+            <list string="VoidedOrders" create="0" edit="0">
+                <field name="reason"/>
+                <field name="order_ref"/>
+                <field name="date"/>
+                <field name="cashier_name" string="Cashier"/>
+                <field name="product_id"/>
+                <field name="unit_price"/>
+                <field name="quantity"/>
+                <field name="amount_total" optional="show" sum="Total Voided"/>
+                <field name="pos_config_id" optional="hide"/>
+                <field name="session_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_voided_order_form" model="ir.ui.view">
+        <field name="name">pos.voided.order.form</field>
+        <field name="model">pos.voided.order</field>
+        <field name="arch" type="xml">
+            <form string="Voided Order" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reason"/>
+                            <field name="order_ref"/>
+                            <field name="date"/>
+                            <field name="cashier_name" string="Cashier"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="unit_price"/>
+                            <field name="quantity"/>
+                            <field name="amount_total"/>
+                            <field name="pos_config_id"/>
+                            <field name="session_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pos_voided_order_pivot" model="ir.ui.view">
+        <field name="name">pos.voided.order.pivot</field>
+        <field name="model">pos.voided.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Voided Orders Analysis">
+                <field name="reason" type="row"/>
+                <field name="date" interval="day" type="col"/>
+                <field name="quantity" type="measure"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_pos_voided_order_search" model="ir.ui.view">
+        <field name="name">pos.voided.order.search</field>
+        <field name="model">pos.voided.order</field>
+        <field name="arch" type="xml">
+            <search string="Search Voided Orders">
+                <field name="reason"/>
+                <field name="order_ref"/>
+                <field name="cashier_name" string="Cashier"/>
+                <field name="product_id"/>
+                <field name="pos_config_id"/>
+                <filter
+                    string="Today"
+                    name="filter_today"
+                    domain="[('date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')),
+                             ('date', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"
+                />
+                <group string="Group By">
+                    <filter string="Reason" name="group_reason" context="{'group_by': 'reason'}"/>
+                    <filter string="Cashier" name="group_cashier" context="{'group_by': 'cashier_name'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Point of Sale" name="group_config" context="{'group_by': 'pos_config_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pos_voided_order" model="ir.actions.act_window">
+        <field name="name">Voided Orders</field>
+        <field name="res_model">pos.voided.order</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="view_pos_voided_order_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No voided POS items recorded yet.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_pos_voided_orders"
+        name="Voided Orders"
+        parent="point_of_sale.menu_point_rep"
+        action="action_pos_voided_order"
+        sequence="50"
+    />
+
+    <!-- Void Reasons Configuration Views -->
+    <record id="view_pos_void_reason_list" model="ir.ui.view">
+        <field name="name">pos.void.reason.list</field>
+        <field name="model">pos.void.reason</field>
+        <field name="arch" type="xml">
+            <list string="Void Reasons" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_void_reason" model="ir.actions.act_window">
+        <field name="name">Void Reasons</field>
+        <field name="res_model">pos.void.reason</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_pos_void_reasons"
+        name="Void Reasons"
+        parent="point_of_sale.menu_point_config_product"
+        action="action_pos_void_reason"
+        groups="point_of_sale.group_pos_manager"
+        sequence="90"
+    />
+</odoo>

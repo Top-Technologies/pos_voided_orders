@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_void_reason_user,pos.void.reason.user,model_pos_void_reason,point_of_sale.group_pos_user,1,0,0,0
+access_pos_void_reason_manager,pos.void.reason.manager,model_pos_void_reason,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_voided_order_user,pos.voided.order.user,model_pos_voided_order,point_of_sale.group_pos_user,1,0,1,0
+access_pos_voided_order_manager,pos.voided.order.manager,model_pos_voided_order,point_of_sale.group_pos_manager,1,1,1,1

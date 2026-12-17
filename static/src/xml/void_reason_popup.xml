@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_voided_orders.VoidReasonPopup">
+        <Dialog title="props.title || 'Void Reason'" size="'md'">
+            <div class="p-2">
+                <div t-if="props.productName" class="mb-3 p-2 bg-light rounded border">
+                    <div class="fw-bold" t-esc="props.productName"/>
+                    <div class="text-muted small">
+                        Quantity to void: <span t-esc="props.qty"/>
+                    </div>
+                </div>
+
+                <div t-if="props.reasons &amp;&amp; props.reasons.length" class="mb-3">
+                    <label class="form-label fw-bold">Select Reason</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <t t-foreach="props.reasons" t-as="reason" t-key="reason">
+                            <button
+                                type="button"
+                                t-attf-class="btn {{ state.selectedReason === reason ? 'btn-primary' : 'btn-outline-secondary' }}"
+                                t-on-click="() => this.selectReason(reason)"
+                                t-esc="reason"
+                            />
+                        </t>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label fw-bold" for="pos_void_custom_reason">
+                        Or Enter Custom Reason
+                    </label>
+                    <input
+                        id="pos_void_custom_reason"
+                        type="text"
+                        class="form-control"
+                        placeholder="Type reason (e.g., Wrong product)"
+                        t-att-value="state.customReason"
+                        t-on-input="onCustomReasonInput"
+                        t-on-keydown="onKeydown"
+                    />
+                </div>
+
+                <div t-if="state.error" class="text-danger small mt-1" t-esc="state.error"/>
+            </div>
+
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="confirm">
+                    Confirm Void
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="cancel">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
